@@ -82,6 +82,8 @@ th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px 
 th{background:#fff4d9}
 @media (max-width:600px){main.doc table{display:block;overflow-x:auto}}
 @media (max-width:600px){.home{padding-top:6.5rem}.kite-motif{top:18px}}
-.home h1.wm{margin:.6rem 0 1.05rem;text-align:left;line-height:0}
-.home h1.wm img{height:96px;width:auto;max-width:100%}
-@media (max-width:600px){.home h1.wm img{height:72px}.band .wordmark{height:52px}}
+/* Home: white wordmark above the card, as on the inner pages */
+.home-stack{width:100%;max-width:34rem}
+.home-brand{line-height:0;margin:0 0 .9rem .2rem}
+.home-brand .wordmark{height:64px;width:auto;max-width:100%;filter:drop-shadow(0 3px 3px rgba(31,45,72,.35))}
+@media (max-width:600px){.home-brand .wordmark{height:52px}.band .wordmark{height:52px}}
