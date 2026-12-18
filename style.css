@@ -87,3 +87,33 @@ th{background:#fff4d9}
 .home-brand{line-height:0;margin:0 0 .9rem .2rem}
 .home-brand .wordmark{height:64px;width:auto;max-width:100%;filter:drop-shadow(0 3px 3px rgba(31,45,72,.35))}
 @media (max-width:600px){.home-brand .wordmark{height:52px}.band .wordmark{height:52px}}
+
+/* ---------- Shared page frame (one width, wordmark and h1 on every page) ---------- */
+:root{--frame:min(40rem,calc(100% - 2.2rem));--frame-top:1rem;--frame-gap:1.2rem}
+.band{max-width:none;width:var(--frame);margin:0 auto;padding:var(--frame-top) 0 0}
+main.doc{max-width:none;width:var(--frame);margin:var(--frame-gap) auto 2rem}
+.home{align-items:flex-start;padding:var(--frame-top) 0 2rem}
+.home-stack{max-width:none;width:var(--frame)}
+.home-brand{margin:0 0 var(--frame-gap) 0}
+.card{max-width:none}
+h1,main.doc h1{font-size:clamp(2.2rem,6vw,2.8rem);margin:.4rem 0 .35rem}
+@media (max-width:600px){.home{padding-top:var(--frame-top)}}
+.band .brand{display:block;width:max-content}.band .wordmark,.home-brand .wordmark{display:block}
+
+/* ---------- Cross-page view transitions (motion-safe only) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .band .brand,.home-brand{view-transition-name:wordmark}
+  .kite-motif{view-transition-name:kite}
+  .card,main.doc{view-transition-name:card}
+  ::view-transition-old(root),::view-transition-new(root),
+  ::view-transition-group(wordmark),::view-transition-old(wordmark),::view-transition-new(wordmark),
+  ::view-transition-group(kite),::view-transition-old(kite),::view-transition-new(kite),
+  ::view-transition-group(card){animation:none}
+  ::view-transition-old(card){animation:vt-out 220ms ease-out both}
+  ::view-transition-new(card){animation:vt-in 330ms cubic-bezier(.2,.7,.2,1) both}
+  ::view-transition-old(card),::view-transition-new(card){height:auto}
+  ::view-transition-old(wordmark),::view-transition-old(kite){display:none}
+}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
