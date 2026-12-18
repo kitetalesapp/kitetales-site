@@ -63,9 +63,8 @@ h1{font-weight:800;font-size:clamp(2.4rem,7vw,3rem);line-height:1.05;margin:.8re
 
 /* ---------- Inner pages ---------- */
 .band{position:relative;z-index:1;padding:1rem 1.1rem 0;max-width:46rem;margin:0 auto;width:100%}
-.band .brand{display:inline-flex;align-items:center;gap:.55rem;color:var(--ink);background:var(--paper);text-decoration:none;font-weight:800;font-size:1.2rem;
-  padding:.4rem 1rem .4rem .6rem;border-radius:999px;box-shadow:var(--shadow)}
-.band .brand svg{width:30px;height:30px}
+.band .brand{display:inline-block;line-height:0;border-radius:8px}
+.band .wordmark{height:64px;width:auto;filter:drop-shadow(0 3px 3px rgba(31,45,72,.35))}
 .band .hills{display:none}
 main.doc{max-width:44rem;width:calc(100% - 2.2rem);margin:1.2rem auto 2rem;padding:clamp(1.4rem,4vw,2.4rem);z-index:1}
 main.doc h1{font-size:clamp(2rem,6vw,2.6rem);margin:.2rem 0 .25rem}
@@ -83,3 +82,6 @@ th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px 
 th{background:#fff4d9}
 @media (max-width:600px){main.doc table{display:block;overflow-x:auto}}
 @media (max-width:600px){.home{padding-top:6.5rem}.kite-motif{top:18px}}
+.home h1.wm{margin:.6rem 0 1.05rem;text-align:left;line-height:0}
+.home h1.wm img{height:96px;width:auto;max-width:100%}
+@media (max-width:600px){.home h1.wm img{height:72px}.band .wordmark{height:52px}}
