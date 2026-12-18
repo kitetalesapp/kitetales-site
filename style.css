@@ -87,3 +87,15 @@ th{background:#fff4d9}
 .home-brand{line-height:0;margin:0 0 .9rem .2rem}
 .home-brand .wordmark{height:64px;width:auto;max-width:100%;filter:drop-shadow(0 3px 3px rgba(31,45,72,.35))}
 @media (max-width:600px){.home-brand .wordmark{height:52px}.band .wordmark{height:52px}}
+
+/* ---------- Shared page frame (one width, wordmark and h1 on every page) ---------- */
+:root{--frame:min(40rem,calc(100% - 2.2rem));--frame-top:1rem;--frame-gap:1.2rem}
+.band{max-width:none;width:var(--frame);margin:0 auto;padding:var(--frame-top) 0 0}
+main.doc{max-width:none;width:var(--frame);margin:var(--frame-gap) auto 2rem}
+.home{align-items:flex-start;padding:var(--frame-top) 0 2rem}
+.home-stack{max-width:none;width:var(--frame)}
+.home-brand{margin:0 0 var(--frame-gap) 0}
+.card{max-width:none}
+h1,main.doc h1{font-size:clamp(2.2rem,6vw,2.8rem);margin:.4rem 0 .35rem}
+@media (max-width:600px){.home{padding-top:var(--frame-top)}}
+.band .brand{display:block;width:max-content}.band .wordmark,.home-brand .wordmark{display:block}
