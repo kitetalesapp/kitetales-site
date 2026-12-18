@@ -99,3 +99,20 @@ main.doc{max-width:none;width:var(--frame);margin:var(--frame-gap) auto 2rem}
 h1,main.doc h1{font-size:clamp(2.2rem,6vw,2.8rem);margin:.4rem 0 .35rem}
 @media (max-width:600px){.home{padding-top:var(--frame-top)}}
 .band .brand{display:block;width:max-content}.band .wordmark,.home-brand .wordmark{display:block}
+
+/* ---------- Cross-page view transitions (motion-safe only) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .band .brand,.home-brand{view-transition-name:wordmark}
+  .kite-motif{view-transition-name:kite}
+  .card,main.doc{view-transition-name:card}
+  ::view-transition-old(root),::view-transition-new(root),
+  ::view-transition-group(wordmark),::view-transition-old(wordmark),::view-transition-new(wordmark),
+  ::view-transition-group(kite),::view-transition-old(kite),::view-transition-new(kite),
+  ::view-transition-group(card){animation:none}
+  ::view-transition-old(card){animation:vt-out 220ms ease-out both}
+  ::view-transition-new(card){animation:vt-in 330ms cubic-bezier(.2,.7,.2,1) both}
+  ::view-transition-old(card),::view-transition-new(card){height:auto}
+}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
